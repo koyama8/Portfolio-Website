@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "./hooks/useLanguage";
 import { Header } from "./components/Header";
 import { Home } from "./components/Home";
 import { About } from "./components/About";
@@ -13,6 +14,11 @@ import { PlaywrightArticle } from "./components/PlaywrightArticle";
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash);
+  const language = useLanguage();
+  const articleOpen = hash.startsWith("#blog/");
+  useEffect(() => {
+    document.documentElement.lang = articleOpen || language === "pt" ? "pt-BR" : "en";
+  }, [articleOpen, language]);
 
   useEffect(() => {
     const handleHashChange = () => setHash(window.location.hash);

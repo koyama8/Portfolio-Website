@@ -1,87 +1,43 @@
-import { Menu, X } from "lucide-react";
+import { Globe, Menu, X } from "lucide-react";
+import { changeLanguage, useLanguage } from "../hooks/useLanguage";
 import { useEffect, useState } from "react";
 import { navItems, socialLinks } from "../data/portfolio";
 import { useActiveSection } from "../hooks/useActiveSection";
 
 export function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSticky, setIsSticky] = useState(false);
-  const activeSection = useActiveSection(navItems);
-  const headerSocialLinks = [...socialLinks].sort((first, second) => {
-    const firstIsLinkedIn = first.label.includes("LinkedIn") ? 1 : 0;
-    const secondIsLinkedIn = second.label.includes("LinkedIn") ? 1 : 0;
-
-    return secondIsLinkedIn - firstIsLinkedIn;
-  });
-
+  const [open, setOpen] = useState(false);
+  const active = useActiveSection(navItems);
+  const language = useLanguage();
+  const en = language === "en";
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 50);
   useEffect(() => {
-    const updateHeader = () => {
-      setIsSticky(window.scrollY > 100);
-      setIsMenuOpen(false);
-    };
-
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-
-    return () => window.removeEventListener("scroll", updateHeader);
+    const update = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => window.removeEventListener("scroll", update);
   }, []);
-
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        document.getElementById("qa-nav-toggle")?.focus();
+      }
+    };
+    if (open) window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
   return (
-    <header className={`header${isSticky ? " sticky" : ""}`}>
-      <a href="#home" className="logo" aria-label="Voltar para o início">
-        <span className="brand-monogram">MK</span>
-        <span className="brand-copy"><strong>Matheus Koyama</strong><small>QA Automation Engineer</small></span>
-      </a>
-
-      <button
-        type="button"
-        id="menu-icon"
-        className={isMenuOpen ? "bx-x" : ""}
-        aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
-        aria-expanded={isMenuOpen}
-        aria-controls="main-navigation"
-        onClick={() => setIsMenuOpen((current) => !current)}
-      >
-        {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-      </button>
-
-      <nav id="main-navigation" className={`navbar${isMenuOpen ? " active" : ""}`}>
-        {navItems.map((item) => {
-          const sectionId = item.href.slice(1);
-
-          return (
-            <a
-              key={item.href}
-              href={item.href}
-              className={activeSection === sectionId ? "active" : ""}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {item.label}
-            </a>
-          );
-        })}
-        <div className="mobile-nav-actions">
-          {headerSocialLinks.map(({ label, href, Icon }) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
-              <Icon aria-hidden="true" />
-            </a>
-          ))}
-          <a className="header-connect" href="#contact" onClick={() => setIsMenuOpen(false)}>
-            Vamos conversar
-          </a>
-        </div>
+    <header className="qa-topbar" lang={language} data-scrolled={scrolled}><div className="qa-topbar-inner">
+      <a className="qa-brand" href="#home" onClick={() => setOpen(false)}>Matheus Koyama ↗</a>
+      <nav id="qa-navigation" aria-label={en ? "Main navigation" : "Navegação principal"} data-open={open}>
+        {navItems.map((item, index) => <a key={item.href} href={item.href} aria-current={item.href === "#" + active ? "location" : undefined} onClick={() => setOpen(false)}>{en ? ["Home", "About", "Services", "Projects", "Blog", "Contact"][index] : item.label}</a>)}
       </nav>
-
-      <div className="header-actions" aria-label="Ações rápidas">
-        {headerSocialLinks.map(({ label, href, Icon }) => (
-          <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
-            <Icon aria-hidden="true" />
-          </a>
-        ))}
-        <a className="header-connect" href="#contact">
-          Vamos conversar
-        </a>
+      <div className="qa-social">{socialLinks.map(({ href, label, Icon }) => <a key={href} href={href} aria-label={label} target="_blank" rel="noopener noreferrer"><Icon /></a>)}
+        <label className="qa-language"><Globe aria-hidden="true" /><select aria-label={en ? "Language" : "Idioma"} value={language} onChange={event => changeLanguage(event.target.value === "en" ? "en" : "pt")}>
+          <option value="pt" lang="pt">PT</option><option value="en" lang="en">EN</option>
+        </select></label>
       </div>
-    </header>
+      <button id="qa-nav-toggle" type="button" aria-label={en ? (open ? "Close menu" : "Open menu") : (open ? "Fechar menu" : "Abrir menu")} aria-controls="qa-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+    </div></header>
   );
 }

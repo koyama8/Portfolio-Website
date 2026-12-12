@@ -1,3 +1,5 @@
+import { english } from "../data/english";
+import { useLanguage } from "../hooks/useLanguage";
 import {
   Activity,
   Braces,
@@ -76,21 +78,21 @@ const serviceItems = [
 ];
 
 export function Services() {
+  const en = useLanguage() === "en";
+  const t = (text: string) => en ? english[text] ?? text : text;
   return (
     <section className="services services-editorial" id="services">
       <header className="services-showcase-header">
-        <SectionHeading prefix="" highlight="Serviços" />
+        <SectionHeading prefix="" highlight={t("Serviços")} />
         <p>
-          Soluções de Engenharia de Qualidade para Web, APIs e mobile, conectando automação,
-          performance e entrega contínua aos riscos reais do produto.
-        </p>
+{en ? "Quality engineering for web, APIs and mobile, linking automation, performance and continuous delivery to product risks." : "Soluções de Engenharia de Qualidade para Web, APIs e mobile, conectando automação, performance e entrega contínua aos riscos reais do produto."}</p>
       </header>
 
       <div className="service-grid" aria-label="Áreas de serviço">
         {serviceItems.map(({ title, description, tools, Icon, tone }, index) => (
           <motion.article
             className={`service-card service-card-${tone}`}
-            key={title}
+            key={t(title)}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -101,16 +103,16 @@ export function Services() {
               <span className="service-card-number">{String(index + 1).padStart(2, "0")}</span>
             </div>
 
-            <h3>{title}</h3>
-            <p>{description}</p>
+            <h3>{t(title)}</h3>
+            <p>{t(description)}</p>
 
             <div className="service-card-bottom">
-              <ul className="service-tools" aria-label={`Tecnologias de ${title}`}>
+              <ul className="service-tools" aria-label={`Tecnologias de ${t(title)}`}>
                 {tools.map(({ label, Icon: ToolIcon }) => (
-                  <li key={label}><ToolIcon aria-hidden="true" /><span>{label}</span></li>
+                  <li key={t(label)}><ToolIcon aria-hidden="true" /><span>{t(label)}</span></li>
                 ))}
               </ul>
-              <a href="#portfolio">Ver projetos</a>
+              <a href="#portfolio">{en ? "View projects" : "Ver projetos"}</a>
             </div>
           </motion.article>
         ))}

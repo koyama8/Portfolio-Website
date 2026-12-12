@@ -1,3 +1,5 @@
+import { english } from "../data/english";
+import { useLanguage } from "../hooks/useLanguage";
 import { ArrowUpRight, Clock3, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
@@ -21,9 +23,11 @@ const contactChannels = [
 ];
 
 export function Contact() {
+  const en = useLanguage() === "en";
+  const t = (text: string) => en ? english[text] ?? text : text;
   return (
     <section className="contact" id="contact">
-      <SectionHeading prefix="" highlight="Contato" />
+      <SectionHeading prefix="" highlight={t("Contato")} />
       <motion.div
         className="contact-directory"
         initial={{ opacity: 0, y: 28 }}
@@ -32,8 +36,8 @@ export function Contact() {
         transition={{ duration: 0.55, ease: "easeOut" }}
       >
         <header className="contact-directory-header">
-          <h3>Escolha seu canal <strong>preferido.</strong></h3>
-          <p>Fale comigo pelo canal mais adequado. Retorno assim que possível.</p>
+          <h3>{en ? "Choose your preferred " : "Escolha seu canal"}<strong>{en ? "channel." : "preferido."}</strong></h3>
+          <p>{en ? "Choose a channel below. I’ll get back to you as soon as possible." : "Fale comigo pelo canal mais adequado. Retorno assim que possível."}</p>
         </header>
 
         <div className="contact-channel-list">
@@ -41,7 +45,7 @@ export function Contact() {
             const content = (
               <>
                 <span className={`contact-channel-icon ${tone}`}><Icon aria-hidden="true" /></span>
-                <span className="contact-channel-copy"><strong>{label}</strong><small>{description}</small></span>
+                <span className="contact-channel-copy"><strong>{label}</strong><small>{t(description)}</small></span>
                 {href ? (
                   <span className="contact-channel-action" aria-hidden="true"><ArrowUpRight /></span>
                 ) : (
@@ -81,8 +85,8 @@ export function Contact() {
         </div>
 
         <div className="contact-trust">
-          <span><ShieldCheck aria-hidden="true" />Você será direcionado ao canal escolhido.</span>
-          <span><Clock3 aria-hidden="true" />Respondo assim que possível.</span>
+          <span><ShieldCheck aria-hidden="true" />{en ? "Opens your chosen channel." : "Você será direcionado ao canal escolhido."}</span>
+          <span><Clock3 aria-hidden="true" />{en ? "I’ll reply as soon as possible." : "Respondo assim que possível."}</span>
         </div>
       </motion.div>
     </section>

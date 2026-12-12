@@ -1,0 +1,78 @@
+section.profile-summary {
+  /* The section's own top padding already clears the fixed menu. */
+  scroll-margin-top: calc(-1 * var(--section-scroll-offset));
+  min-height: auto;
+  padding: clamp(84px, 12svh, 96px) max(20px, 4vw) clamp(48px, 8vw, 96px);
+  color: #f2f6f7;
+  background: radial-gradient(circle at 82% 18%, rgb(13 173 171 / 5.5%), transparent 30%),
+    linear-gradient(145deg, var(--bg-color), var(--second-bg-color) 54%, #0a1d2b);
+}
+
+.profile-summary h2 {
+  margin: 0 0 clamp(28px, min(5vw, 7svh), 64px);
+  text-align: center;
+  font: 700 clamp(32px, 4vw, 48px)/1.1 system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+
+.profile-summary__layout {
+  max-width: 1152px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(224px, 24vw, 300px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.profile-summary__text {
+  display: grid;
+  justify-items: start;
+  gap: clamp(16px, 2vw, 24px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.6;
+  color: #b5c2c6;
+}
+
+.profile-summary__text p { font-family: system-ui, sans-serif; }
+
+.profile-summary__intro {
+  font-size: clamp(20px, 1.85vw, 24px);
+  line-height: 1.38;
+  color: #eff4f5;
+}
+
+.profile-summary__portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid #344346;
+  border-radius: 18px;
+}
+
+.profile-summary__text a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: #76e2d4;
+  color: #082222;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.profile-summary__text a:is(:hover, :focus-visible) { background: #a3f4e9; }
+.profile-summary__text a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
+@media (max-width: 767px) {
+  section.profile-summary { padding-block: 84px 56px; }
+  .profile-summary__layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .profile-summary__portrait { grid-row: 1; width: min(52vw, 200px); justify-self: center; }
+}
+
+@media (max-width: 480px) {
+  .profile-summary__text a { width: 100%; justify-content: center; }
+}

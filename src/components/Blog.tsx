@@ -1,3 +1,5 @@
+import { english } from "../data/english";
+import { useLanguage } from "../hooks/useLanguage";
 import { useState } from "react";
 import { BookOpen, CalendarDays, Clock3, Star } from "lucide-react";
 import { motion } from "framer-motion";
@@ -75,6 +77,8 @@ const articles = [
 ];
 
 export function Blog() {
+  const en = useLanguage() === "en";
+  const t = (text: string) => en ? english[text] ?? text : text;
   const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>("Todos");
   const visibleArticles = activeCategory === "Todos"
     ? articles
@@ -83,11 +87,10 @@ export function Blog() {
   return (
     <section className="blog blog-editorial" id="blog">
       <header className="blog-editorial-header">
-        <span className="blog-eyebrow">Conhecimento que gera qualidade</span>
+        <span className="blog-eyebrow">{en ? "Quality engineering insights" : "Conhecimento que gera qualidade"}</span>
         <SectionHeading prefix="" highlight="Blog" />
         <p>
-          Conteúdo técnico sobre automação, arquitetura de testes e qualidade de software,
-          conectado à prática real de Engenharia de Qualidade.
+          {en ? "Technical articles on automation, test architecture and software quality from hands-on engineering practice." : "Conteúdo técnico sobre automação, arquitetura de testes e qualidade de software, conectado à prática real de Engenharia de Qualidade."}
         </p>
       </header>
 
@@ -96,23 +99,23 @@ export function Blog() {
           {categories.map((category) => (
             <button
               className={activeCategory === category ? "active" : ""}
-              key={category}
+              key={t(category)}
               type="button"
               aria-pressed={activeCategory === category}
               onClick={() => setActiveCategory(category)}
             >
-              {category}
+              {t(category)}
             </button>
           ))}
         </div>
-        <span className="blog-filter-note">Artigos, guias e experiências reais</span>
+        <span className="blog-filter-note">{en ? "Articles, guides and field notes" : "Artigos, guias e experiências reais"}</span>
       </div>
 
       <div className={`blog-editorial-grid${visibleArticles.length < 3 ? " is-filtered" : ""}`} aria-live="polite">
         {visibleArticles.map((article, index) => (
           <motion.article
             className={`blog-article-card${index === 0 ? " is-featured" : ""}`}
-            key={article.title}
+            key={t(article.title)}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -121,25 +124,25 @@ export function Blog() {
             <div className="blog-article-image">
               <img src={article.image} alt={article.imageAlt} />
               {article.featured ? (
-                <span className="blog-featured-label"><Star aria-hidden="true" />Artigo em destaque</span>
+                <span className="blog-featured-label"><Star aria-hidden="true" />{en ? "Featured article" : "Artigo em destaque"}</span>
               ) : null}
             </div>
 
             <div className="blog-article-content">
               <div className="blog-article-meta-top">
-                <span>{article.category}</span>
-                <time>{article.date}</time>
+                <span>{t(article.category)}</span>
+                <time>{t(article.date)}</time>
               </div>
-              <h3>{article.title}</h3>
-              <p>{article.description}</p>
+              <h3>{t(article.title)}</h3>
+              <p>{t(article.description)}</p>
 
               <div className="blog-article-footer">
-                <span><Clock3 aria-hidden="true" />{article.readTime}</span>
-                {article.type ? <span><BookOpen aria-hidden="true" />{article.type}</span> : null}
+                <span><Clock3 aria-hidden="true" />{en ? article.readTime.replace("min de leitura", "min read") : article.readTime}</span>
+                {article.type ? <span><BookOpen aria-hidden="true" />{t(article.type)}</span> : null}
                 {article.href ? (
-                  <a href={article.href}>{index === 0 ? "Ler artigo" : "Ver conteúdo"}</a>
+                  <a href={article.href}>{en ? "Read article (PT)" : index === 0 ? "Ler artigo" : "Ver conteúdo"}</a>
                 ) : (
-                  <span className="blog-coming-soon"><CalendarDays aria-hidden="true" />Em breve</span>
+                  <span className="blog-coming-soon"><CalendarDays aria-hidden="true" />{en ? "Coming soon" : "Em breve"}</span>
                 )}
               </div>
             </div>

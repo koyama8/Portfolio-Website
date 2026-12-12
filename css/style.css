@@ -7443,6 +7443,7 @@ a.contact-channel:focus-visible {
 }
 
 .blog-editorial-header .heading {
+    position: relative;
     display: block;
     width: auto;
     margin: 0 auto .8rem;
@@ -8030,7 +8031,8 @@ a.contact-channel:focus-visible {
 
 /* Responsive hardening: predictable behavior from compact phones to 4K displays. */
 html {
-    scroll-padding-top: 10rem;
+    --section-scroll-offset: 10rem;
+    scroll-padding-top: var(--section-scroll-offset);
 }
 
 body,
@@ -8170,7 +8172,7 @@ svg {
 
 @media (max-width: 700px) {
     html {
-        scroll-padding-top: 7.5rem;
+        --section-scroll-offset: 7.5rem;
     }
 
     .home.home-redesign::before {
