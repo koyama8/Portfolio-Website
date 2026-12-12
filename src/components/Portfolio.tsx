@@ -15,7 +15,7 @@ export function Portfolio() {
         {available.map(project => {
           const design = project.tags.includes("Figma");
           return (
-            <article key={project.title} className="work-card">
+            <article key={project.title} className="work-card" data-project={project.title}>
               <div className="work-cover">
                 {project.image && <img src={project.image} alt="" loading="lazy" decoding="async" />}
                 {project.href && (

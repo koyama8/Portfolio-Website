@@ -1,0 +1,46 @@
+.cursor-notes {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 90;
+  user-select: none;
+}
+
+.cursor-notes::before {
+  content: "";
+  position: absolute;
+  left: var(--mouse-x);
+  top: var(--mouse-y);
+  transform: translate(-50%, -50%);
+  width: 288px;
+  height: 288px;
+  background: radial-gradient(circle, #52e8c678 2px, transparent 2.6px)
+    calc(144px - var(--mouse-x)) calc(144px - var(--mouse-y)) / 24px 24px;
+  mask-image: radial-gradient(circle closest-side, black, transparent);
+}
+
+.cursor-notes span {
+  position: absolute;
+  left: min(calc(var(--mouse-x) + 16px), 100% - 46ch);
+  top: min(calc(var(--mouse-y) + 16px), 100% - 72px);
+  max-width: 44ch;
+  color: #52e8c6c9;
+  font: 500 14px/20px Consolas, monospace;
+  text-shadow: 0 1px 4px #07131f;
+  transition: left .12s ease-out, top .12s ease-out;
+}
+
+.cursor-notes span::after {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: 1.25em;
+  vertical-align: middle;
+  background: currentColor;
+  animation: note-blink 1s steps(2) infinite;
+}
+
+@keyframes note-blink {
+  50% { opacity: .25; }
+}
